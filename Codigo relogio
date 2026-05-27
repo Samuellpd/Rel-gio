@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horário de São Paulo</title>
+    <style>
+        /* --- ESTILIZAÇÃO CSS --- */
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Fundo escuro padrão */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #121214;
+            color: #e1e1e6;
+            overflow: hidden;
+        }
+
+        /* Caixa de destaque: quase da cor do fundo, mas com leve contraste */
+        .clock-box {
+            text-align: center;
+            background-color: #18181c; /* Tom sutilmente mais claro que o fundo geral */
+            padding: 40px 60px;
+            border-radius: 20px;
+            border: 1px solid #222226; /* Borda extremamente discreta */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Título do local */
+        h2 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #04d361; /* Verde original mantido */
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        /* Tamanho do relógio ajustado para ser grande, mas controlado */
+        #clock {
+            font-size: 8vw; /* Reduzido de 16vw para uma proporção mais equilibrada */
+            font-weight: bold;
+            line-height: 1;
+            letter-spacing: 2px;
+            font-variant-numeric: tabular-nums; /* Evita que os números fiquem balançando */
+        }
+
+        /* Ajustes de responsividade para telas menores (ex: celulares) */
+        @media (max-width: 768px) {
+            .clock-box {
+                padding: 30px 40px;
+                width: 90vw;
+            }
+            #clock {
+                font-size: 12vw;
+            }
+            h2 {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-box">
+        <h2>São Paulo, Brasil</h2>
+        <div id="clock">00:00:00</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const clockElement = document.getElementById('clock');
+            const now = new Date();
+
+            const options = {
+                timeZone: 'America/Sao_Paulo',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+
+            const timeString = new Intl.DateTimeFormat('pt-BR', options).format(now);
+            clockElement.textContent = timeString;
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
